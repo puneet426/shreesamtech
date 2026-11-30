@@ -302,6 +302,10 @@ details[open] .faq-icon {
 .animate-marquee {
   animation: marquee 42s linear infinite;
 }
+.marquee-pause:hover .animate-marquee,
+.marquee-pause:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
 
 .no-scrollbar {
   scrollbar-width: none;
@@ -310,12 +314,33 @@ details[open] .faq-icon {
   display: none;
 }
 
+/* Phones: form fields at 16px so iOS Safari and the Instagram in-app browser
+   don't zoom the page when a field is tapped. */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-marquee {
     animation: none;
+  }
+  .marquee-track {
+    overflow-x: auto;
   }
   * {
     transition-duration: 0.01ms !important;

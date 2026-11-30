@@ -108,8 +108,8 @@ export function Footer() {
                   "Hand-drawn street of five shops: 3D real estate, artist booking, portfolio studio, business sites, ERP and billing",
                   "पांच दुकानों वाली गली: 3D रियल एस्टेट, आर्टिस्ट बुकिंग, पोर्टफोलियो स्टूडियो, बिज़नेस साइट्स, ERP और बिलिंग"
                 )}
-                width={1600}
-                height={527}
+                width={1584}
+                height={642}
                 sizes="(min-width: 1024px) 42vw, 94vw"
                 className="h-auto w-full object-cover"
               />

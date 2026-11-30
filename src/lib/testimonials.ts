@@ -12,6 +12,7 @@
 //   project: "equity-classes",
 //   via: "WhatsApp",            // WhatsApp, Google review, Instagram DM, call...
 //   date: "2026-11",            // optional, month it was sent
+//   rating: 5,                  // optional: only if the client actually gave stars (e.g. a Google review)
 // },
 
 export type Testimonial = {
@@ -21,6 +22,8 @@ export type Testimonial = {
   project?: string;
   via: string;
   date?: string;
+  /** Only when the client really gave a star rating (Google review etc). */
+  rating?: number;
 };
 
 export const testimonials: Testimonial[] = [

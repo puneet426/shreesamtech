@@ -85,8 +85,8 @@ export function SceneLoader({ activePillar = 0, onSelectPillar }: SceneLoaderPro
         />
       )}
       <div className="pointer-events-none absolute inset-x-4 bottom-3 flex items-center justify-between text-[11px] font-mono text-sky-200/80">
-        <span>Interactive R3F stage</span>
-        <span>Move pointer · Click prism</span>
+        <span>Interactive 3D stage</span>
+        <span className="hidden sm:inline">Move pointer · Click prism</span>
       </div>
     </div>
   );

@@ -114,7 +114,9 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <LangToggle />
-          <ThemeToggle />
+          <span className="hidden sm:contents">
+            <ThemeToggle />
+          </span>
           <Link
             href="/contact#enquiry"
             className="btn btn-ghost hidden !min-h-9 !px-3.5 !py-1.5 text-[0.82rem] xl:inline-flex"
@@ -131,7 +133,7 @@ export function Header() {
           </a>
           <button
             type="button"
-            className="grid h-9 w-9 place-items-center rounded-md border border-line bg-bg text-ink lg:hidden"
+            className="grid size-10 place-items-center rounded-md border border-line bg-bg text-ink lg:hidden"
             aria-label={open ? t("Close menu", "मेनू बंद करें") : t("Open menu", "मेनू खोलें")}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -257,9 +259,9 @@ export function Header() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-bg lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain bg-bg lg:hidden"
           >
-            <div className="px-5 pb-12 pt-5">
+            <div className="px-5 pb-[calc(3rem+env(safe-area-inset-bottom))] pt-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-faint">{t("Our services", "हमारी सेवाएं")}</p>
               <div className="mt-2 grid gap-1">
                 {services.map((s, i) => (
@@ -295,6 +297,10 @@ export function Header() {
                     <ArrowRightIcon className="size-4 text-faint" />
                   </Link>
                 ))}
+              </div>
+              <div className="mt-6 flex items-center justify-between border-b border-line pb-4">
+                <span className="text-sm font-medium text-ink">{t("Light / dark", "लाइट / डार्क")}</span>
+                <ThemeToggle />
               </div>
               <div className="mt-6 grid gap-3">
                 <Link href="/contact#enquiry" className="btn btn-ghost">

@@ -95,7 +95,7 @@ export function WhyTabs() {
         <div
           role="tablist"
           aria-label={t("Audience switcher", "किसके लिए")}
-          className="inline-flex overflow-hidden rounded-md border border-line bg-card text-sm"
+          className="flex w-full overflow-hidden rounded-md border border-line bg-card text-sm sm:inline-flex sm:w-auto"
         >
           {(
             [
@@ -111,7 +111,7 @@ export function WhyTabs() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setTab(k)}
-                className={`px-4 py-2 font-medium transition-colors ${
+                className={`min-h-11 flex-1 px-4 py-2 font-medium transition-colors sm:flex-none ${
                   idx === 0 ? "rounded-l-[5px]" : "rounded-r-[5px]"
                 } ${
                   active
@@ -126,7 +126,7 @@ export function WhyTabs() {
         </div>
       </div>
 
-      <ul role="tabpanel" className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <ul role="tabpanel" className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
         {sets[tab].map((item, i) => {
           const external = item.href.startsWith("http");
           const title = lang === "hi" ? item.titleHi : item.title;
@@ -138,25 +138,25 @@ export function WhyTabs() {
                 href={item.href}
                 target={external ? "_blank" : undefined}
                 rel={external ? "noopener noreferrer" : undefined}
-                className="group block focus-visible:outline-none"
+                className="group grid grid-cols-[104px_1fr] items-center gap-x-4 rounded-xl border border-line bg-card p-2.5 focus-visible:outline-none sm:block sm:border-0 sm:bg-transparent sm:p-0"
               >
-                <span className="relative block aspect-[3/2] overflow-hidden rounded-xl border border-line/60 bg-surface">
+                <span className="relative row-span-3 block aspect-square overflow-hidden rounded-lg border border-line/60 bg-surface sm:aspect-[3/2] sm:rounded-xl">
                   <Image
                     src={src}
                     alt=""
                     fill
-                    sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 94vw"
+                    sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 104px"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                 </span>
-                <span className="mt-3.5 block px-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-faint">
+                <span className="col-start-2 block self-end px-0.5 font-mono text-[11px] sm:mt-3.5 font-medium uppercase tracking-wider text-faint">
                   0{i + 1} / {tab === "business" ? t("The better way", "बेहतर तरीका") : t("Made for you", "आपके लिए बना")}
                 </span>
-                <span className="mt-1 block px-0.5 text-base font-semibold text-ink transition-colors group-hover:text-brand">
+                <span className="col-start-2 mt-0.5 block px-0.5 text-[0.95rem] font-semibold sm:mt-1 sm:text-base text-ink transition-colors group-hover:text-brand">
                   {title}
                 </span>
-                <span className="mt-0.5 block px-0.5 text-sm text-muted">{sub}</span>
-                <span className="mx-0.5 mt-3 block h-[2px] rounded-full bg-line">
+                <span className="col-start-2 mt-0.5 block self-start px-0.5 text-sm leading-snug text-muted">{sub}</span>
+                <span className="mx-0.5 mt-3 hidden h-[2px] rounded-full bg-line sm:block">
                   <span className="block h-full w-0 rounded-full bg-brand transition-all duration-500 group-hover:w-full" />
                 </span>
               </Link>

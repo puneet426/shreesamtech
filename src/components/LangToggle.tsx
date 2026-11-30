@@ -22,7 +22,7 @@ export function LangToggle({ className = "" }: { className?: string }) {
     <div
       role="group"
       aria-label="Language / भाषा"
-      className={`inline-flex h-9 items-center rounded-md border border-line bg-bg p-0.5 text-[0.8rem] font-medium ${
+      className={`inline-flex h-10 items-center sm:h-9 rounded-md border border-line bg-bg p-0.5 text-[0.8rem] font-medium ${
         pending ? "opacity-60" : ""
       } ${className}`}
     >

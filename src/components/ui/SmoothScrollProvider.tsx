@@ -20,7 +20,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
+    // Touch screens (incl. Instagram / Facebook in-app browsers) scroll best natively.
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    if (reduceMotion || coarse) return;
 
     const lenis = new Lenis({
       duration: 1.05,

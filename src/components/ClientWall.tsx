@@ -4,8 +4,7 @@ import { ArrowRightIcon, ArrowRightUpIcon, MapPinIcon } from "@/components/Icons
 import { ProjectPoster } from "@/components/ui";
 import { makeT, type Lang } from "@/lib/i18n";
 import { projects, type Project } from "@/lib/projects";
-import { inr } from "@/lib/site";
-import { testimonialFor, testimonials, type Testimonial } from "@/lib/testimonials";
+import { testimonialFor, type Testimonial } from "@/lib/testimonials";
 
 const initials = (name: string) =>
   name
@@ -16,17 +15,27 @@ const initials = (name: string) =>
     .toUpperCase();
 
 /**
- * Every paying client, with their own words where we have them.
- * One real quote is featured large; everyone else gets a card that shows what we
- * built, the price and a link to the live site, so visitors can check for themselves.
+ * Every paying client on one moving strip. A client who sent us a message gets a
+ * review card with their exact words; everyone else gets a card showing what we
+ * built and what they paid, until their own words arrive in testimonials.ts.
  */
 export function ClientWall({ lang }: { lang: Lang }) {
   const t = makeT(lang);
-  const clients = projects.filter((p) => p.price);
-  const featuredQuote = testimonials.find((q) => q.project && clients.some((p) => p.slug === q.project));
-  const featured = featuredQuote ? clients.find((p) => p.slug === featuredQuote.project) : undefined;
-  const rest = clients.filter((p) => p.slug !== featured?.slug);
+  // Clients with their own words first, so the strip opens on a real review.
+  const clients = projects
+    .filter((p) => p.price)
+    .sort((a, b) => Number(!!testimonialFor(b.slug)) - Number(!!testimonialFor(a.slug)));
   const cities = new Set(clients.map((p) => p.location).filter(Boolean)).size;
+
+  const cards = (copy: number) =>
+    clients.map((p) => {
+      const q = testimonialFor(p.slug);
+      return (
+        <li key={`${copy}-${p.slug}`} className="w-[280px] shrink-0 sm:w-[320px]">
+          <PosterTile p={p} q={q} lang={lang} />
+        </li>
+      );
+    });
 
   return (
     <div>
@@ -42,8 +51,8 @@ export function ClientWall({ lang }: { lang: Lang }) {
           </h2>
           <p className="mt-3 max-w-lg text-muted">
             {t(
-              "Every client below is real, with the price they paid. Open their sites and judge the work yourself.",
-              "नीचे हर क्लाइंट असली है, उनकी दी हुई कीमत के साथ। उनकी साइट खोलिए और काम ख़ुद परखिए।"
+              "Every client below is real. Open their sites and judge the work yourself.",
+              "नीचे हर क्लाइंट असली है। उनकी साइट खोलिए और काम ख़ुद परखिए।"
             )}
           </p>
         </div>
@@ -59,143 +68,122 @@ export function ClientWall({ lang }: { lang: Lang }) {
         </dl>
       </div>
 
-      {featured && featuredQuote && <FeaturedStory p={featured} q={featuredQuote} lang={lang} />}
-
-      <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-        {rest.map((p) => (
-          <li key={p.slug}>
-            <ClientCard p={p} q={testimonialFor(p.slug)} lang={lang} />
+      {/* Moving strip. Pauses on hover/focus, stops for reduced motion. */}
+      <div
+        className="marquee-pause marquee-track no-scrollbar relative mt-10 overflow-hidden py-2 [mask-image:linear-gradient(90deg,transparent,#000_5%,#000_95%,transparent)]"
+        aria-label={t("Client reviews and projects", "क्लाइंट रिव्यू और प्रोजेक्ट")}
+      >
+        <ul className="animate-marquee flex w-max gap-5 pr-5 [animation-duration:55s]">
+          {cards(0)}
+          {/* second copy makes the loop seamless; hidden from screen readers */}
+          <li className="contents" aria-hidden="true">
+            <ul className="contents" inert>
+              {cards(1)}
+            </ul>
           </li>
-        ))}
-      </ul>
+        </ul>
+      </div>
     </div>
   );
 }
 
-function FeaturedStory({ p, q, lang }: { p: Project; q: Testimonial; lang: Lang }) {
-  const t = makeT(lang);
+function Stars({ n }: { n: number }) {
   return (
-    <figure className="mt-10 grid overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e14] text-white md:grid-cols-[1fr_1.15fr]">
-      <Link href={`/projects/${p.slug}`} className="group relative block min-h-[240px]">
-        {p.poster ? (
-          <Image
-            src={p.poster}
-            alt={`${p.name} website`}
-            fill
-            sizes="(min-width: 768px) 45vw, 100vw"
-            className="object-cover object-left-top transition duration-500 group-hover:scale-[1.03]"
-          />
-        ) : (
-          <ProjectPoster p={p} className="absolute inset-0" />
-        )}
-        <span className="absolute bottom-3 left-3 rounded-full bg-black/75 px-3 py-1 text-xs font-semibold">
-          {p.name}
-        </span>
-      </Link>
-
-      <div className="flex flex-col justify-between gap-8 p-7 md:p-10">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/80">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#25D366]" aria-hidden="true" />
-            {t(`Sent on ${q.via}`, `${q.via} पर भेजा गया`)}
-          </span>
-          <blockquote className="mt-6 font-serif text-2xl leading-snug md:text-[1.9rem]">
-            &ldquo;{q.quote}&rdquo;
-          </blockquote>
-        </div>
-
-        <div>
-          <figcaption className="flex items-center gap-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand font-serif text-lg font-bold">
-              {initials(q.name)}
-            </span>
-            <span>
-              <strong className="block">{q.name}</strong>
-              <span className="text-sm text-white/65">{q.role}</span>
-            </span>
-          </figcaption>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-sm">
-            <span className="text-white/65">
-              {p.category}
-              {p.price ? ` · ${inr(p.price)}` : ""}
-            </span>
-            <Link href={`/projects/${p.slug}`} className="inline-flex items-center gap-1 font-semibold hover:text-sky-300">
-              {t("Case study", "केस स्टडी")} <ArrowRightIcon className="size-3.5" />
-            </Link>
-            {p.live && (
-              <a
-                href={p.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold hover:text-sky-300"
-              >
-                {t("Open live site", "लाइव साइट खोलें")} <ArrowRightUpIcon className="size-3.5" />
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-    </figure>
+    <span className="flex gap-0.5 text-[#F5A623]" aria-label={`${n} out of 5 stars`}>
+      {Array.from({ length: 5 }, (_, i) => (
+        <svg key={i} viewBox="0 0 20 20" className={`size-4 ${i < n ? "" : "opacity-25"}`} fill="currentColor" aria-hidden="true">
+          <path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z" />
+        </svg>
+      ))}
+    </span>
   );
 }
 
-function ClientCard({ p, q, lang }: { p: Project; q?: Testimonial; lang: Lang }) {
+/**
+ * A client as a poster: their own site fills the tile, with a navy scrim. If they
+ * sent us a message, their exact words sit on the poster; otherwise it says what
+ * we built for them.
+ */
+function PosterTile({ p, q, lang }: { p: Project; q?: Testimonial; lang: Lang }) {
   const t = makeT(lang);
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card transition hover:border-brand/50">
-      <Link href={`/projects/${p.slug}`} className="block" tabIndex={-1} aria-hidden="true">
-        <ProjectPoster p={p} className="aspect-[16/10]" />
-      </Link>
+    <figure className="group relative isolate flex h-[420px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#071345] text-white shadow-[0_18px_40px_-24px_rgba(7,19,69,0.9)]">
+      {p.poster ? (
+        <Image
+          src={p.poster}
+          alt=""
+          fill
+          sizes="320px"
+          className="-z-10 object-cover object-top transition duration-700 group-hover:scale-[1.04]"
+        />
+      ) : (
+        <ProjectPoster p={p} className="absolute inset-0 -z-10" />
+      )}
+      {/* scrim: clear at the top so the poster reads, solid navy where the words sit */}
+      <div
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(7,19,69,0.05)_0%,rgba(7,19,69,0.35)_38%,rgba(7,19,69,0.92)_62%,#071345_100%)]"
+        aria-hidden="true"
+      />
 
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-          <span className="font-medium text-ink">{p.category}</span>
-          {p.location && (
-            <span className="inline-flex items-center gap-1">
-              <MapPinIcon className="size-3" /> {p.location}
-            </span>
-          )}
-        </div>
-
-        <h3 className="mt-2 font-sans text-lg font-semibold leading-snug text-ink">
-          <Link href={`/projects/${p.slug}`} className="hover:text-brand">
-            {p.name}
-          </Link>
-        </h3>
-        <p className="text-sm text-muted">{p.client}</p>
-
-        {q ? (
-          <blockquote className="mt-4 border-l-2 border-brand pl-3 text-[0.95rem] leading-relaxed text-ink">
-            &ldquo;{q.quote}&rdquo;
-            <footer className="mt-1.5 text-xs text-muted">
-              {q.name} · {t(`via ${q.via}`, `${q.via} से`)}
-            </footer>
-          </blockquote>
-        ) : (
-          <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-muted">{p.summary}</p>
+      <div className="flex items-start justify-between gap-3 p-4">
+        <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#071345]">{p.category}</span>
+        {p.location && (
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#071345]/70 px-2.5 py-1 text-[11px] font-medium text-white">
+            <MapPinIcon className="size-3" /> {p.location}
+          </span>
         )}
+      </div>
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4 text-sm">
-          <span className="font-serif text-lg font-bold text-ink">{p.price ? inr(p.price) : ""}</span>
-          {p.live ? (
+      <div className="mt-auto p-5">
+        {q ? (
+          <>
+            <div className="flex items-center justify-between">
+              {q.rating ? (
+                <Stars n={q.rating} />
+              ) : (
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/75">
+                  <span className="size-1.5 rounded-full bg-[#25D366]" aria-hidden="true" />
+                  {t(`Sent on ${q.via}`, `${q.via} पर भेजा गया`)}
+                </span>
+              )}
+              <span className="font-serif text-5xl leading-[0.6] text-[#F5A623]" aria-hidden="true">
+                &ldquo;
+              </span>
+            </div>
+            <blockquote className="mt-3 line-clamp-4 font-serif text-[1.05rem] leading-snug">{q.quote}</blockquote>
+            <figcaption className="mt-4 flex items-center gap-3 border-t border-white/15 pt-4">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#F5A623] text-sm font-bold text-[#071345]">
+                {initials(q.name)}
+              </span>
+              <span className="min-w-0 leading-tight">
+                <strong className="block truncate text-sm">{q.name}</strong>
+                <span className="block truncate text-xs text-white/65">{q.role}</span>
+              </span>
+            </figcaption>
+          </>
+        ) : (
+          <>
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F5A623]">{t("Built for", "इनके लिए बनाया")}</p>
+            <figcaption className="mt-1.5 font-serif text-[1.55rem] font-bold leading-tight">{p.client}</figcaption>
+            <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-white/75">{p.summary}</p>
+          </>
+        )}
+        <div className="mt-4 flex gap-4 text-sm font-semibold">
+          <Link href={`/projects/${p.slug}`} className="inline-flex items-center gap-1 text-[#9fd4ff] hover:text-white">
+            {t("See the build", "काम देखें")} <ArrowRightIcon className="size-3.5" />
+          </Link>
+          {p.live && (
             <a
               href={p.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-brand hover:text-brand-strong"
+              className="inline-flex items-center gap-1 text-white/80 hover:text-white"
             >
               {t("Live site", "लाइव साइट")} <ArrowRightUpIcon className="size-3.5" />
             </a>
-          ) : (
-            <Link
-              href={`/projects/${p.slug}`}
-              className="inline-flex items-center gap-1 font-semibold text-brand hover:text-brand-strong"
-            >
-              {t("See the build", "काम देखें")} <ArrowRightIcon className="size-3.5" />
-            </Link>
           )}
         </div>
       </div>
-    </article>
+    </figure>
   );
 }

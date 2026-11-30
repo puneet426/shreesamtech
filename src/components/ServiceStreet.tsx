@@ -10,11 +10,11 @@ import { svc } from "@/lib/services-hi";
 
 // Where each shop sits on the poster, as % of its width.
 const SHOPS: { slug: string; left: number; width: number }[] = [
-  { slug: "real-estate", left: 2, width: 20.5 },
-  { slug: "artist-booking", left: 23, width: 18.5 },
-  { slug: "portfolio", left: 42, width: 18 },
-  { slug: "business-websites", left: 60.5, width: 18 },
-  { slug: "erp-billing", left: 79, width: 19 },
+  { slug: "real-estate", left: 3.5, width: 19.3 },
+  { slug: "artist-booking", left: 23.5, width: 16.8 },
+  { slug: "portfolio", left: 40.6, width: 18.4 },
+  { slug: "business-websites", left: 59.7, width: 17.6 },
+  { slug: "erp-billing", left: 77.8, width: 20.6 },
 ];
 
 /** The hand-drawn street poster. Every shop is a door into that service's own page. */
@@ -38,16 +38,15 @@ export function ServiceStreet() {
             )}
           </p>
         </div>
-        <p className="text-sm text-muted md:hidden">{t("Swipe the street →", "गली को स्वाइप करें →")}</p>
-      </div>
+              </div>
 
-      <div className="no-scrollbar -mx-4 mt-8 overflow-x-auto px-4 md:mx-0 md:px-0">
-        <div className="relative min-w-[860px] overflow-hidden rounded-2xl border border-line bg-[#cfe6f5]">
+      <div className="mt-6 md:mt-8">
+        <div className="relative overflow-hidden rounded-xl border border-line bg-[#3a4350] md:rounded-2xl">
           <Image
             src={EDITORIAL_BANNERS.streetPoster}
             alt=""
-            width={1600}
-            height={527}
+            width={1584}
+            height={642}
             sizes="(min-width: 1280px) 1200px, 100vw"
             className="h-auto w-full"
           />
@@ -60,7 +59,7 @@ export function ServiceStreet() {
                 key={shop.slug}
                 href={`/services/${shop.slug}`}
                 style={{ left: `${shop.left}%`, width: `${shop.width}%` }}
-                className="group absolute bottom-[9%] top-[18%] rounded-lg outline-offset-2 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-brand"
+                className="group absolute bottom-[9%] top-[27%] hidden rounded-lg md:block outline-offset-2 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-brand"
               >
                 <span className="sr-only">{L.name}</span>
                 <span
@@ -78,6 +77,30 @@ export function ServiceStreet() {
             );
           })}
         </div>
+
+        {/* Phones: the shop doors are too small to tap on the picture, so list them */}
+        <ul className="mt-3 grid grid-cols-1 gap-2 min-[420px]:grid-cols-2 md:hidden">
+          {SHOPS.map((shop, i) => {
+            const s = services.find((x) => x.slug === shop.slug);
+            if (!s) return null;
+            const L = svc(s, lang);
+            return (
+              <li key={shop.slug} className={i === SHOPS.length - 1 ? "min-[420px]:col-span-2" : ""}>
+                <Link
+                  href={`/services/${shop.slug}`}
+                  className="flex min-h-14 items-center gap-3 rounded-lg border border-line bg-card px-3.5 py-2.5 transition-colors active:bg-surface-2"
+                >
+                  <span className="font-mono text-[11px] text-faint">0{i + 1}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-semibold text-ink">{L.tab}</span>
+                    <span className="block truncate text-xs text-muted">{L.priceLabel}</span>
+                  </span>
+                  <ArrowRightIcon className="size-4 shrink-0 text-brand" />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </div>
   );

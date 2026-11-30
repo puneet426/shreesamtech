@@ -179,7 +179,7 @@ export function HeroSearch() {
             }}
             onKeyDown={(e) => onKey(e, results.length, (i) => results[i] && choose(results[i]))}
             placeholder={t("3D website, portfolio, or GST billing", "3D वेबसाइट, पोर्टफोलियो या GST बिलिंग")}
-            className="w-full bg-transparent text-[0.92rem] text-ink outline-none placeholder:text-faint"
+            className="w-full bg-transparent text-base text-ink outline-none placeholder:text-faint sm:text-[0.92rem]"
           />
         </label>
 
@@ -214,14 +214,14 @@ export function HeroSearch() {
               })
             }
             placeholder={t("City or remote across India", "शहर, या पूरे भारत में ऑनलाइन")}
-            className="w-full bg-transparent text-[0.92rem] text-ink outline-none placeholder:text-faint"
+            className="w-full bg-transparent text-base text-ink outline-none placeholder:text-faint sm:text-[0.92rem]"
           />
         </label>
 
         <button
           type="submit"
           aria-label={t("Search services", "सेवाएं खोजें")}
-          className="m-1 grid h-10 shrink-0 place-items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-strong sm:h-11 sm:w-11 sm:rounded-full sm:px-0"
+          className="m-1 grid h-12 shrink-0 place-items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-strong sm:h-11 sm:w-11 sm:rounded-full sm:px-0"
         >
           <span className="sm:hidden">{t("Search services", "सेवाएं खोजें")}</span>
           <SearchIcon className="hidden size-4 sm:block" />

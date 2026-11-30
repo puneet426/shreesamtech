@@ -29,15 +29,15 @@ export function CategoryNav({ current, showAll = true }: { current?: string; sho
 
   return (
     <nav aria-label={t("Service categories", "सेवा श्रेणियां")}>
-      <ul className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 md:mx-0 md:justify-center md:gap-8 md:px-0">
+      <ul className="grid grid-cols-3 gap-x-2 gap-y-1 md:flex md:justify-center md:gap-8">
         {items.map((it) => {
           const on = current === it.key;
           return (
-            <li key={it.key} className="shrink-0">
+            <li key={it.key} className="min-w-0 md:shrink-0">
               <Link
                 href={it.href}
                 aria-current={on ? "page" : undefined}
-                className={`group flex flex-col items-center gap-2 border-b-2 px-2 pb-3 pt-1 text-sm transition-colors ${
+                className={`group flex h-full flex-col items-center gap-1.5 rounded-lg border-b-2 px-1 pb-2.5 pt-2 text-center text-[0.8rem] leading-tight transition-colors md:gap-2 md:rounded-none md:px-2 md:pb-3 md:pt-1 md:text-sm ${
                   on ? "border-brand font-semibold text-ink" : "border-transparent text-muted hover:border-line hover:text-ink"
                 }`}
               >
@@ -46,9 +46,9 @@ export function CategoryNav({ current, showAll = true }: { current?: string; sho
                   alt=""
                   width={48}
                   height={48}
-                  className="h-11 w-11 object-contain transition-transform duration-300 group-hover:-translate-y-0.5 md:h-12 md:w-12"
+                  className="h-10 w-10 object-contain transition-transform duration-300 group-hover:-translate-y-0.5 md:h-12 md:w-12"
                 />
-                <span className="whitespace-nowrap">{it.label}</span>
+                <span className="text-balance md:whitespace-nowrap">{it.label}</span>
               </Link>
             </li>
           );

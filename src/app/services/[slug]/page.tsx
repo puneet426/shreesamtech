@@ -87,8 +87,8 @@ export default async function ServicePage({
           <h1 className="mx-auto mt-4 max-w-4xl text-balance text-4xl leading-[1.15] tracking-tight md:text-[3.2rem]">
             {L.heroTitle}
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted">{L.heroText}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{L.heroText}</p>
+          <div className="mx-auto mt-8 grid max-w-sm grid-cols-2 gap-3 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center [&>a:last-child]:col-span-2">
             <a href="#work" className="btn btn-primary">
               {t("See client projects", "क्लाइंट प्रोजेक्ट देखें")}
             </a>

@@ -72,6 +72,7 @@ export const projects: Project[] = [
     price: 20000,
     priceNote: "Managed, with show updates within hours",
     location: "Ranchi",
+    poster: "/projects/sunidhi-live.jpg",
     cover: { from: "#0a0a0a", to: "#3b0a0a", accent: "#f43f5e", label: "Live music" },
     summary:
       "A booking site for singer Sunidhi Choudhary and her band. We manage it and post new concerts and events within hours, with a built-in gallery.",

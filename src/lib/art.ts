@@ -157,7 +157,7 @@ export const WHY_CARD_ART: Record<string, string> = {
 export const EDITORIAL_BANNERS = {
   promo: "/art/banners/banner-promo.webp",
   bigPlans: "/art/banners/banner-big-plans.webp",
-  streetPoster: "/art/banners/street-poster.webp",
+  streetPoster: "/art/banners/street.webp",
   gradientLight: "/art/banners/gradient-light.webp",
   gradientDark: "/art/banners/gradient-dark.webp",
 } as const;
