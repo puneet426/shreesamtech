@@ -1,8 +1,7 @@
-"use client";
-
-import { motion } from "motion/react";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+// Content is always visible. The old version started every card at opacity 0 and
+// waited for a scroll observer to fade it in; when that never fired, whole pages
+// (like /projects) looked empty. Now a short CSS entrance plays on load, and if
+// it doesn't run for any reason the content is simply there.
 
 export function Reveal({
   children,
@@ -14,14 +13,8 @@ export function Reveal({
   delay?: number;
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.45, delay, ease: EASE }}
-      className={className}
-    >
+    <div className={`reveal ${className}`} style={delay ? { animationDelay: `${delay}s` } : undefined}>
       {children}
-    </motion.div>
+    </div>
   );
 }

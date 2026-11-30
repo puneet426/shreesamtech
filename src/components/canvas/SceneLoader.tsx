@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const SceneCanvas = dynamic(() => import("./SceneCanvas"), {
   ssr: false,
@@ -35,6 +35,25 @@ interface SceneLoaderProps {
 export function SceneLoader({ activePillar = 0, onSelectPillar }: SceneLoaderProps) {
   const [compact, setCompact] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  // three.js is ~600 KB: only fetch it when the stage is about to scroll into view.
+  const [near, setNear] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
 
   useEffect(() => {
     const check = () => setCompact(window.innerWidth < 768);
@@ -52,10 +71,11 @@ export function SceneLoader({ activePillar = 0, onSelectPillar }: SceneLoaderPro
 
   return (
     <div
+      ref={boxRef}
       className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/15 bg-gradient-to-br from-[#071345] via-[#0b1938] to-[#0f2454]"
       aria-label="Interactive 3D architectural web model preview"
     >
-      {reducedMotion ? (
+      {reducedMotion || !near ? (
         <SceneStaticPoster />
       ) : (
         <SceneCanvas

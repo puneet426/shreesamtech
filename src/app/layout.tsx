@@ -3,6 +3,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { ChatWidget } from "@/components/ChatWidget";
 import { CallbackProvider } from "@/components/CallbackModal";
 import { themeScript } from "@/components/ThemeToggle";
 import { SmoothScrollProvider } from "@/components/ui/SmoothScrollProvider";
@@ -34,7 +35,14 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.legalName,
     locale: "en_IN",
-    images: ["/art/banners/banner-promo.webp"],
+    url: "/",
+    title: `${site.name} | Websites, 3D Sites & Custom Software`,
+    description: site.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} | Websites, 3D Sites & Custom Software`,
+    description: site.description,
   },
   robots: { index: true, follow: true },
 };
@@ -93,6 +101,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Header />
               <main id="main">{children}</main>
               <Footer />
+              <ChatWidget />
               <WhatsAppFloat />
             </CallbackProvider>
           </SmoothScrollProvider>

@@ -29,7 +29,13 @@ export const site = {
     x: "https://x.com/shreesamindia",
     codewithpt: "https://www.instagram.com/codewith.pt",
   },
-  community: { handle: "@codewith.pt", followers: "20K+" },
+  community: {
+    handle: "@codewith.pt",
+    followers: "20.1K",
+    posts: 31,
+    bio: "System Design explained with animation",
+    owner: "Puneet Tiwari",
+  },
   grievanceOfficer: { name: "Puneet Tiwari", email: "contact@shreesam.com", phone: "+91 78190 17084" },
 };
 
@@ -48,7 +54,7 @@ export const team: TeamMember[] = [
   { name: "Adwait Kumar", role: "Technical Director", experience: "20+ years in software development", phone: "9318495628", photo: "/team/adwait.jpg" },
   { name: "Anurag Kumar", role: "Senior Developer", experience: "3+ years", phone: "9471531825", photo: "/team/anurag.jpg" },
   { name: "Puneet Tiwari", role: "Full Stack Lead", experience: "3+ years", phone: "7819017084", photo: "/team/puneet.jpg", instagram: "https://www.instagram.com/codewith.pt" },
-  { name: "Vishnu Shukla", role: "Business Head, Gurugram", experience: "3+ years", phone: "8840577147", note: "Gurugram enquiries" },
+  { name: "Vishnu Shukla", role: "Business Head, Gurugram", experience: "3+ years", phone: "8840577147", photo: "/team/vishnu.jpg", note: "Gurugram enquiries" },
   { name: "Aditya Ojha", role: "Developer & Client Relations", experience: "1+ year", phone: "8858728080", photo: "/team/aditya.jpg", note: "Ranchi enquiries" },
 ];
 

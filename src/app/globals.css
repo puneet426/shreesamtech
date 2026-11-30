@@ -328,3 +328,20 @@ details[open] .faq-icon {
 html:lang(hi) [class*="tracking-"] {
   letter-spacing: 0;
 }
+
+/* Entrance for <Reveal>. `backwards` only applies the start state while the
+   animation runs, so content can never get stuck invisible. */
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.reveal {
+  animation: reveal-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+}

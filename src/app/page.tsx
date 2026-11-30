@@ -10,6 +10,7 @@ import {
   CheckIcon,
   CodeBoxIcon,
   GlobeIcon,
+  InstagramIcon,
   MapPinIcon,
   PhoneIcon,
   ShieldCheckIcon,
@@ -26,7 +27,7 @@ import { projects } from "@/lib/projects";
 import { getT } from "@/lib/i18n-server";
 import { services } from "@/lib/services";
 import { faqs } from "@/lib/services-hi";
-import { site, team } from "@/lib/site";
+import { site, team, waLink } from "@/lib/site";
 
 const paid = projects.filter((p) => p.price);
 const posters = projects.filter((p) => p.poster);
@@ -34,7 +35,6 @@ const lowest = Math.min(...services.filter((s) => s.startingAt).map((s) => s.sta
 
 export default async function Home() {
   const { lang, t } = await getT();
-  const people = team.filter((m) => m.photo).slice(0, 3);
 
   return (
     <>
@@ -83,6 +83,16 @@ export default async function Home() {
           <div className="mt-9">
             <HeroSearch />
           </div>
+          <a
+            href="#community"
+            className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-line bg-card/85 py-1 pl-1 pr-4 text-sm text-ink transition hover:border-brand"
+          >
+            <Image src="/team/puneet.jpg" alt="" width={28} height={28} sizes="28px" className="size-7 rounded-full object-cover" />
+            <span>
+              <strong className="font-semibold">{site.community.followers}</strong>{" "}
+              {t(`follow our lead dev on ${site.community.handle}`, `लोग ${site.community.handle} पर हमारे लीड डेवलपर को फ़ॉलो करते हैं`)}
+            </span>
+          </a>
           <p className="mt-5 text-xs text-muted">
             {t(
               "Greater Noida · Noida · Delhi · Gurugram · Ranchi · Online across India",
@@ -307,96 +317,152 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Team cards */}
-      <section className="container-x pb-20">
+      {/* @codewith.pt: the audience our full stack lead built teaching system design */}
+      <section className="container-x scroll-mt-24 pb-14" id="community" aria-labelledby="community-title">
+        <div className="relative overflow-hidden rounded-xl bg-[#071345] text-white">
+          <div className="hero-grid-minor pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden="true" />
+          <div className="relative grid gap-10 p-6 sm:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-14 lg:p-12">
+            <a
+              href={site.socials.codewithpt}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:gap-7"
+              aria-label={t(
+                `${site.community.handle} on Instagram, ${site.community.followers} followers`,
+                `इंस्टाग्राम पर ${site.community.handle}, ${site.community.followers} फ़ॉलोअर्स`
+              )}
+            >
+              <span className="relative shrink-0 rounded-full p-[3px] ring-[3px] ring-[#F5A623] transition group-hover:ring-white">
+                <Image
+                  src="/team/puneet.jpg"
+                  alt=""
+                  width={112}
+                  height={112}
+                  sizes="112px"
+                  className="size-[84px] rounded-full object-cover sm:size-28"
+                />
+              </span>
+              <span className="min-w-0">
+                <span className="flex items-center gap-2 text-lg font-semibold sm:text-xl">
+                  {site.community.handle}
+                  <InstagramIcon className="size-4 text-white/60" />
+                </span>
+                <span className="block text-sm text-white/70">{site.community.owner}</span>
+                <span className="mt-3 flex items-baseline gap-5">
+                  <span>
+                    <span className="font-serif text-[2rem] font-bold leading-none sm:text-[2.6rem]">{site.community.followers}</span>
+                    <span className="ml-1.5 text-sm text-white/70">{t("followers", "फ़ॉलोअर्स")}</span>
+                  </span>
+                  <span>
+                    <span className="font-serif text-xl font-bold leading-none sm:text-2xl">{site.community.posts}</span>
+                    <span className="ml-1.5 text-sm text-white/70">{t("posts", "पोस्ट")}</span>
+                  </span>
+                </span>
+                <span className="mt-2 block text-sm text-[#9fd4ff]">{site.community.bio}</span>
+              </span>
+            </a>
+
+            <div className="lg:border-l lg:border-white/15 lg:pl-14">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5A623]">
+                {t("Who'll be writing your code", "आपका कोड कौन लिखेगा")}
+              </p>
+              <h2 id="community-title" className="mt-3 text-balance text-[1.7rem] leading-tight text-white md:text-[2.2rem]">
+                {t(
+                  `${site.community.followers} people follow Puneet to learn how real systems are built.`,
+                  `${site.community.followers} लोग पुनीत को फ़ॉलो करते हैं, यह सीखने के लिए कि असली सिस्टम कैसे बनते हैं।`
+                )}
+              </h2>
+              <p className="mt-3 max-w-lg text-white/75">
+                {t(
+                  "He leads full stack work at Shreesam. Watch a few reels, then ask him about your site directly.",
+                  "वे श्रीसम में फ़ुल स्टैक काम संभालते हैं। कुछ रील्स देखिए, फिर अपनी साइट के बारे में सीधे उनसे पूछिए।"
+                )}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={site.socials.codewithpt}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn bg-white text-[#071345] hover:bg-[#F5A623]"
+                >
+                  <InstagramIcon className="size-4" /> {t("Watch the reels", "रील्स देखें")}
+                </a>
+                <a
+                  href={waLink("Hi Puneet, I found you on @codewith.pt and want a website.", "917819017084")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn border border-white/30 text-white hover:border-white hover:bg-white/10"
+                >
+                  <WhatsAppIcon className="size-4" /> {t("Ask Puneet on WhatsApp", "पुनीत से WhatsApp पर पूछें")}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* The five people a client talks to */}
+      <section className="container-x pb-20" aria-labelledby="team-title">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <span className="chip" style={{ ["--dot" as string]: "var(--brand)" }}>
               {t("The people behind the sites", "साइट्स के पीछे के लोग")}
             </span>
-            <h2 className="mt-4 text-3xl tracking-tight md:text-[2.45rem]">{t("You'll know who's building it.", "आपको पता होगा, कौन बना रहा है।")}</h2>
+            <h2 id="team-title" className="mt-4 text-3xl tracking-tight md:text-[2.45rem]">
+              {t("You'll know who's building it.", "आपको पता होगा, कौन बना रहा है।")}
+            </h2>
           </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <p className="max-w-sm text-muted">
-              {t(
-                "Meet the people who design, engineer, and answer your calls directly.",
-                "उन लोगों से मिलिए जो डिज़ाइन करते हैं, बनाते हैं और आपकी कॉल ख़ुद उठाते हैं।"
-              )}
-            </p>
-            <Link href="/about#team" className="btn btn-ghost">
-              {t("Meet the team", "टीम से मिलें")} <ArrowRightUpIcon className="size-4" />
-            </Link>
-          </div>
+          <Link href="/about#team" className="btn btn-ghost">
+            {t("Meet the team", "टीम से मिलें")} <ArrowRightUpIcon className="size-4" />
+          </Link>
         </div>
 
-        <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {people.map((m) => (
-            <li key={m.name} className="flex flex-col rounded-xl border border-line bg-card p-1.5">
-              <div className="grid grid-cols-2 gap-1.5">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
-                  <Image
-                    src={m.photo!}
-                    alt={`${m.name}, ${m.role} at Shreesam`}
-                    fill
-                    sizes="(max-width: 768px) 46vw, 220px"
-                    className="object-cover object-top"
-                  />
-                  <span className="absolute left-2 top-2 rounded-full bg-black/70 px-2.5 py-0.5 text-[11px] font-medium text-white">
-                    {t("Core team", "कोर टीम")}
-                  </span>
-                </div>
-                <div className="relative grid min-h-[140px] grid-cols-2 gap-1.5">
-                  {posters.slice(0, 4).map((p) => (
-                    <div key={p.slug} className="relative min-h-[68px] overflow-hidden rounded-lg bg-surface-2">
-                      <Image
-                        src={p.poster!}
-                        alt=""
-                        fill
-                        sizes="110px"
-                        className="object-cover object-left-top"
-                      />
-                    </div>
-                  ))}
-                  <span className="absolute bottom-2 right-2 rounded-full bg-black/70 px-2 py-0.5 text-[11px] font-medium text-white">
-                    {t("Shipped", "डिलीवर किया")}
-                  </span>
-                </div>
+        <ul className="mt-10 divide-y divide-line border-y border-line lg:grid lg:grid-cols-5 lg:divide-x lg:divide-y-0">
+          {team.map((m) => (
+            <li
+              key={m.name}
+              className="flex items-center gap-4 py-4 lg:flex-col lg:items-start lg:gap-0 lg:px-5 lg:py-6 lg:first:pl-0 lg:last:pr-0"
+            >
+              <Image
+                src={m.photo ?? "/brand/favicon-512.png"}
+                alt={m.name}
+                width={64}
+                height={64}
+                sizes="64px"
+                className="size-14 shrink-0 rounded-full bg-bg-alt object-cover lg:size-16"
+              />
+              <div className="min-w-0 flex-1 lg:mt-4">
+                <h3 className="font-sans text-[0.95rem] font-semibold leading-snug text-ink">{m.name}</h3>
+                <p className="text-sm leading-snug text-muted">{m.role}</p>
+                {m.note && <p className="mt-0.5 text-xs font-medium text-brand">{m.note}</p>}
               </div>
-              <div className="flex flex-1 flex-col p-4">
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded-full bg-pill px-2.5 py-1 font-medium text-ink">{m.role}</span>
-                  <span className="flex items-center gap-1 font-medium text-emerald-600 dark:text-emerald-400">
-                    {t("Available", "उपलब्ध")}
-                  </span>
-                </div>
-                <h3 className="mt-3 flex items-center gap-1.5 font-sans text-lg font-semibold text-ink">
-                  {m.name} <ShieldCheckIcon className="size-4 text-brand" />
-                </h3>
-                <p className="text-sm text-muted">
-                  <strong className="font-semibold text-ink">{m.experience}</strong>
-                  {m.note ? ` · ${m.note}` : ""}
-                </p>
-                <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
-                  <a
-                    href={`https://wa.me/91${m.phone}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-ghost !min-h-10 text-sm"
-                  >
-                    <WhatsAppIcon className="h-4 w-4" /> WhatsApp
-                  </a>
-                  <a href={`tel:+91${m.phone}`} className="btn btn-ghost !min-h-10 text-sm">
-                    <PhoneIcon className="size-4" /> {t("Call", "कॉल करें")}
-                  </a>
-                </div>
+              <div className="flex shrink-0 gap-1.5 lg:mt-4">
+                <a
+                  href={`https://wa.me/91${m.phone}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`WhatsApp ${m.name}`}
+                  title={`WhatsApp ${m.name}`}
+                  className="grid size-11 place-items-center rounded-full border border-line text-[#128C4B] transition hover:border-[#128C4B] hover:bg-[#128C4B] hover:text-white dark:text-[#3ccf7a]"
+                >
+                  <WhatsAppIcon className="size-[18px]" />
+                </a>
+                <a
+                  href={`tel:+91${m.phone}`}
+                  aria-label={`${t("Call", "कॉल करें")} ${m.name}`}
+                  title={`${t("Call", "कॉल करें")} +91 ${m.phone}`}
+                  className="grid size-11 place-items-center rounded-full border border-line text-brand transition hover:border-brand hover:bg-brand hover:text-brand-fg"
+                >
+                  <PhoneIcon className="size-[18px]" />
+                </a>
               </div>
             </li>
           ))}
         </ul>
-        <p className="mt-5 rounded-xl border border-line bg-bg-alt px-4 py-3 text-sm font-medium text-muted">
+        <p className="mt-5 text-sm text-muted">
           {t(
-            "Every project gets a dedicated point of contact from this team, from discovery call to launch day.",
-            "हर प्रोजेक्ट को इस टीम से एक तय संपर्क व्यक्ति मिलता है, पहली कॉल से लॉन्च के दिन तक।"
+            "Every project gets one of these five as your point of contact, from the first call to launch day.",
+            "हर प्रोजेक्ट को इन पांच में से एक तय संपर्क व्यक्ति मिलता है, पहली कॉल से लॉन्च के दिन तक।"
           )}
         </p>
       </section>
