@@ -59,7 +59,7 @@ export function ServiceStreet() {
                 key={shop.slug}
                 href={`/services/${shop.slug}`}
                 style={{ left: `${shop.left}%`, width: `${shop.width}%` }}
-                className="group absolute bottom-[9%] top-[27%] hidden rounded-lg md:block outline-offset-2 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-brand"
+                className="group absolute bottom-[9%] top-[27%] rounded-lg outline-offset-2 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-brand"
               >
                 <span className="sr-only">{L.name}</span>
                 <span
@@ -77,30 +77,6 @@ export function ServiceStreet() {
             );
           })}
         </div>
-
-        {/* Phones: the shop doors are too small to tap on the picture, so list them */}
-        <ul className="mt-3 grid grid-cols-1 gap-2 min-[420px]:grid-cols-2 md:hidden">
-          {SHOPS.map((shop, i) => {
-            const s = services.find((x) => x.slug === shop.slug);
-            if (!s) return null;
-            const L = svc(s, lang);
-            return (
-              <li key={shop.slug} className={i === SHOPS.length - 1 ? "min-[420px]:col-span-2" : ""}>
-                <Link
-                  href={`/services/${shop.slug}`}
-                  className="flex min-h-14 items-center gap-3 rounded-lg border border-line bg-card px-3.5 py-2.5 transition-colors active:bg-surface-2"
-                >
-                  <span className="font-mono text-[11px] text-faint">0{i + 1}</span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-ink">{L.tab}</span>
-                    <span className="block truncate text-xs text-muted">{L.priceLabel}</span>
-                  </span>
-                  <ArrowRightIcon className="size-4 shrink-0 text-brand" />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
       </div>
     </div>
   );

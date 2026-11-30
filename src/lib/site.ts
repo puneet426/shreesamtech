@@ -31,7 +31,7 @@ export const site = {
   },
   community: {
     handle: "@codewith.pt",
-    followers: "20.1K",
+    followers: "20.2K",
     posts: 31,
     bio: "System Design explained with animation",
     owner: "Puneet Tiwari",
@@ -51,9 +51,9 @@ export type TeamMember = {
 
 // Order matters: this is the order shown on the About and Contact pages.
 export const team: TeamMember[] = [
-  { name: "Adwait Kumar", role: "Technical Director", experience: "20+ years in software development", phone: "9318495628", photo: "/team/adwait.jpg" },
-  { name: "Anurag Kumar", role: "Senior Developer", experience: "3+ years", phone: "9471531825", photo: "/team/anurag.jpg" },
-  { name: "Puneet Tiwari", role: "Full Stack Lead", experience: "3+ years", phone: "7819017084", photo: "/team/puneet.jpg", instagram: "https://www.instagram.com/codewith.pt" },
+  { name: "Adwait Kumar", role: "Technical Director", experience: "20+ years in software development", phone: "9318495628", photo: "/team/adwait.jpg", note: "Architecture lead" },
+  { name: "Anurag Kumar", role: "Senior Developer", experience: "3+ years", phone: "9471531825", photo: "/team/anurag.jpg", note: "Development lead" },
+  { name: "Puneet Tiwari", role: "Full Stack Lead", experience: "3+ years", phone: "7819017084", photo: "/team/puneet.jpg", note: "Project lead", instagram: "https://www.instagram.com/codewith.pt" },
   { name: "Vishnu Shukla", role: "Business Head, Gurugram", experience: "3+ years", phone: "8840577147", photo: "/team/vishnu.jpg", note: "Gurugram enquiries" },
   { name: "Aditya Ojha", role: "Developer & Client Relations", experience: "1+ year", phone: "8858728080", photo: "/team/aditya.jpg", note: "Ranchi enquiries" },
 ];

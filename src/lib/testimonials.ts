@@ -24,6 +24,8 @@ export type Testimonial = {
   date?: string;
   /** Only when the client really gave a star rating (Google review etc). */
   rating?: number;
+  /** Layout preview only. Never shown on the live site. */
+  sample?: boolean;
 };
 
 export const testimonials: Testimonial[] = [
@@ -38,6 +40,24 @@ export const testimonials: Testimonial[] = [
   // Pooja Kamble, Digishiksha (Raigarh).
 ];
 
+// LOCAL PREVIEW ONLY. These show with a "Sample" tag when you run `npm run dev`,
+// so you can see every tile as a review card. A production build (Vercel) never
+// shows them. Replace each one by adding the client's real message above.
+const samples: Testimonial[] = [
+  { project: "sunidhi-live", name: "Sunidhi Choudhary", role: "Singer, Sunidhi Live, Ranchi", via: "WhatsApp", sample: true,
+    quote: "Sample: Site looks amazing, organisers are already sending bookings on WhatsApp. Thank you team!" },
+  { project: "equity-classes", name: "Equity Classes", role: "CA & CS coaching, Ranchi", via: "WhatsApp", sample: true,
+    quote: "Sample: Good work and delivered on time. Students and parents liked the new website." },
+  { project: "pooja-kamble-portfolio", name: "Pooja Kamble", role: "React developer", via: "WhatsApp", sample: true,
+    quote: "Sample: Loved my portfolio, exactly what I wanted. Thanks for the quick changes!" },
+  { project: "digishiksha", name: "Digishiksha", role: "Computer institute, Raigarh", via: "WhatsApp", sample: true,
+    quote: "Sample: Bahut badhiya kaam, time par website ready ho gayi. Thank you!" },
+];
+const showSamples = process.env.NODE_ENV === "development";
+
 export function testimonialFor(projectSlug: string) {
-  return testimonials.find((t) => t.project === projectSlug);
+  return (
+    testimonials.find((t) => t.project === projectSlug) ??
+    (showSamples ? samples.find((t) => t.project === projectSlug) : undefined)
+  );
 }

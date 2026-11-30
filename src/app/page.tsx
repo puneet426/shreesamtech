@@ -102,102 +102,13 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* @codewith.pt: the audience our full stack lead built teaching system design */}
-      <section
-        id="community"
-        aria-labelledby="community-title"
-        className="relative isolate scroll-mt-16 overflow-hidden bg-[#071345] text-white"
-      >
-        <div className="hero-grid-major pointer-events-none absolute inset-0 opacity-[0.08]" aria-hidden="true" />
-        <div className="container-x relative grid gap-12 py-16 md:py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-24">
-          <div>
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5A623]">
-              {t("Who'll be writing your code", "आपका कोड कौन लिखेगा")}
-            </p>
-            <h2 id="community-title" className="mt-4 text-balance text-[2.1rem] leading-[1.12] text-white md:text-[3.1rem]">
-              {t(
-                `${site.community.followers} people follow Puneet to learn how real systems are built.`,
-                `${site.community.followers} लोग पुनीत को फ़ॉलो करते हैं, यह सीखने के लिए कि असली सिस्टम कैसे बनते हैं।`
-              )}
-            </h2>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">
-              {t(
-                "He explains system design with animation on Instagram, and he leads full stack work at Shreesam. Watch a few reels, then ask him about your site directly.",
-                "वे इंस्टाग्राम पर एनिमेशन से सिस्टम डिज़ाइन समझाते हैं, और श्रीसम में फ़ुल स्टैक काम संभालते हैं। कुछ रील्स देखिए, फिर अपनी साइट के बारे में सीधे उनसे पूछिए।"
-              )}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={site.socials.codewithpt}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn bg-white !px-6 text-[#071345] hover:bg-[#F5A623]"
-              >
-                <InstagramIcon className="size-4" /> {t("Watch the reels", "रील्स देखें")}
-              </a>
-              <a
-                href={waLink("Hi Puneet, I found you on @codewith.pt and want a website.", "917819017084")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn border border-white/35 !px-6 text-white hover:border-white hover:bg-white/10"
-              >
-                <WhatsAppIcon className="size-4" /> {t("Ask Puneet on WhatsApp", "पुनीत से WhatsApp पर पूछें")}
-              </a>
-            </div>
-          </div>
-
-          {/* Profile card, laid out like the Instagram header it comes from */}
-          <a
-            href={site.socials.codewithpt}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group block rounded-2xl border border-white/15 bg-white/[0.04] p-7 transition hover:border-white/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:p-9"
-            aria-label={t(
-              `${site.community.handle} on Instagram: ${site.community.followers} followers`,
-              `इंस्टाग्राम पर ${site.community.handle}: ${site.community.followers} फ़ॉलोअर्स`
-            )}
-          >
-            <div className="flex items-center gap-5 sm:gap-7">
-              <span className="shrink-0 rounded-full p-1 ring-4 ring-[#F5A623] transition group-hover:ring-white">
-                <Image
-                  src="/team/puneet.jpg"
-                  alt=""
-                  width={160}
-                  height={160}
-                  sizes="160px"
-                  className="size-24 rounded-full object-cover sm:size-36"
-                />
-              </span>
-              <div className="min-w-0">
-                <p className="flex items-center gap-2 text-xl font-semibold sm:text-2xl">
-                  {site.community.handle}
-                  <InstagramIcon className="size-5 text-white/60" />
-                </p>
-                <p className="text-white/70">{site.community.owner}</p>
-                <p className="mt-2 text-sm text-[#9fd4ff]">{site.community.bio}</p>
-              </div>
-            </div>
-            <dl className="mt-8 grid grid-cols-[1.4fr_1fr] divide-x divide-white/15 border-t border-white/15 pt-7">
-              <div className="flex flex-col-reverse justify-end">
-                <dt className="mt-2 text-sm text-white/70">{t("followers on Instagram", "इंस्टाग्राम फ़ॉलोअर्स")}</dt>
-                <dd className="font-serif text-[3.6rem] font-bold leading-none sm:text-[4.6rem]">{site.community.followers}</dd>
-              </div>
-              <div className="flex flex-col-reverse justify-end pl-6 sm:pl-8">
-                <dt className="mt-2 text-sm text-white/70">{t("posts", "पोस्ट")}</dt>
-                <dd className="font-serif text-[2.4rem] font-bold leading-none sm:text-[3rem]">{site.community.posts}</dd>
-              </div>
-            </dl>
-          </a>
-        </div>
-      </section>
-
       {/* Categories & unique package cards */}
       <section className="container-x py-14 md:py-16">
         <CategoryTabs />
       </section>
 
-      {/* Hand-drawn street: each shop opens its service page */}
-      <section className="container-x pb-14 md:pb-16">
+      {/* Hand-drawn street: each shop opens its service page (tablet and up only) */}
+      <section className="container-x hidden pb-16 md:block">
         <ServiceStreet />
       </section>
 
@@ -438,7 +349,7 @@ export default async function Home() {
                   {years}
                 </span>
 
-                <span className="-mt-11 rounded-full bg-card p-1 sm:-mt-12">
+                <span className="relative z-10 -mt-11 rounded-full bg-card p-1 sm:-mt-12">
                   <span className="block rounded-full p-[3px] ring-2 ring-brand/50 transition duration-300 group-hover:ring-[#F5A623]">
                     <Image
                       src={m.photo ?? "/brand/favicon-512.png"}
@@ -458,7 +369,12 @@ export default async function Home() {
                   </p>
                   {m.note && (
                     <p className="mt-2 inline-flex items-center gap-1 text-xs text-muted">
-                      <MapPinIcon className="size-3 text-[#F5A623]" /> {m.note}
+                      {m.note.includes("enquiries") ? (
+                        <MapPinIcon className="size-3 text-[#F5A623]" />
+                      ) : (
+                        <ShieldCheckIcon className="size-3 text-[#F5A623]" />
+                      )}{" "}
+                      {m.note}
                     </p>
                   )}
 
@@ -547,6 +463,95 @@ export default async function Home() {
               </Link>
             ))
           )}
+        </div>
+      </section>
+
+      {/* @codewith.pt: the audience our full stack lead built teaching system design */}
+      <section
+        id="community"
+        aria-labelledby="community-title"
+        className="relative isolate scroll-mt-16 overflow-hidden bg-[#071345] text-white"
+      >
+        <div className="hero-grid-major pointer-events-none absolute inset-0 opacity-[0.08]" aria-hidden="true" />
+        <div className="container-x relative grid gap-12 py-16 md:py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-24">
+          <div>
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5A623]">
+              {t("Who'll be writing your code", "आपका कोड कौन लिखेगा")}
+            </p>
+            <h2 id="community-title" className="mt-4 text-balance text-[2.1rem] leading-[1.12] text-white md:text-[3.1rem]">
+              {t(
+                "Puneet explains how real systems are built. Then he builds yours.",
+                "पुनीत समझाते हैं कि असली सिस्टम कैसे बनते हैं। फिर आपका बनाते हैं।"
+              )}
+            </h2>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">
+              {t(
+                "He explains system design with animation on Instagram, and he leads full stack work at Shreesam. Watch a few reels, then ask him about your site directly.",
+                "वे इंस्टाग्राम पर एनिमेशन से सिस्टम डिज़ाइन समझाते हैं, और श्रीसम में फ़ुल स्टैक काम संभालते हैं। कुछ रील्स देखिए, फिर अपनी साइट के बारे में सीधे उनसे पूछिए।"
+              )}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={site.socials.codewithpt}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn bg-white !px-6 text-[#071345] hover:bg-[#F5A623]"
+              >
+                <InstagramIcon className="size-4" /> {t("Watch the reels", "रील्स देखें")}
+              </a>
+              <a
+                href={waLink("Hi Puneet, I found you on @codewith.pt and want a website.", "917819017084")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn border border-white/35 !px-6 text-white hover:border-white hover:bg-white/10"
+              >
+                <WhatsAppIcon className="size-4" /> {t("Ask Puneet on WhatsApp", "पुनीत से WhatsApp पर पूछें")}
+              </a>
+            </div>
+          </div>
+
+          {/* Profile card, laid out like the Instagram header it comes from */}
+          <a
+            href={site.socials.codewithpt}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block rounded-2xl border border-white/15 bg-white/[0.04] p-7 transition hover:border-white/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:p-9"
+            aria-label={t(
+              `${site.community.handle} on Instagram: ${site.community.followers} followers`,
+              `इंस्टाग्राम पर ${site.community.handle}: ${site.community.followers} फ़ॉलोअर्स`
+            )}
+          >
+            <div className="flex items-center gap-5 sm:gap-7">
+              <span className="shrink-0 rounded-full p-1 ring-4 ring-[#F5A623] transition group-hover:ring-white">
+                <Image
+                  src="/team/puneet.jpg"
+                  alt=""
+                  width={160}
+                  height={160}
+                  sizes="160px"
+                  className="size-24 rounded-full object-cover sm:size-36"
+                />
+              </span>
+              <div className="min-w-0">
+                <p className="flex items-center gap-2 text-xl font-semibold sm:text-2xl">
+                  {site.community.handle}
+                  <InstagramIcon className="size-5 text-white/60" />
+                </p>
+                <p className="text-white/70">{site.community.owner}</p>
+                <p className="mt-2 text-sm text-[#9fd4ff]">{site.community.bio}</p>
+              </div>
+            </div>
+            <dl className="mt-8 grid grid-cols-[1.4fr_1fr] divide-x divide-white/15 border-t border-white/15 pt-7">
+              <div className="flex flex-col-reverse justify-end">
+                <dt className="mt-2 text-sm text-white/70">{t("followers on Instagram", "इंस्टाग्राम फ़ॉलोअर्स")}</dt>
+                <dd className="font-serif text-[3.6rem] font-bold leading-none sm:text-[4.6rem]">{site.community.followers}</dd>
+              </div>
+              <div className="flex flex-col-reverse justify-end pl-6 sm:pl-8">
+                <dt className="mt-2 text-sm text-white/70">{t("posts", "पोस्ट")}</dt>
+                <dd className="font-serif text-[2.4rem] font-bold leading-none sm:text-[3rem]">{site.community.posts}</dd>
+              </div>
+            </dl>
+          </a>
         </div>
       </section>
     </>

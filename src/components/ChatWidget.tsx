@@ -90,14 +90,13 @@ export function ChatWidget() {
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? t("Close help desk", "हेल्प डेस्क बंद करें") : t("Ask us a question", "हमसे सवाल पूछें")}
-        className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 z-40 inline-flex size-12 items-center justify-center gap-2 rounded-full border border-[#071345]/15 bg-white text-sm font-semibold text-[#071345] shadow-md transition hover:border-brand sm:bottom-[5.75rem] sm:right-6 sm:w-auto sm:pl-2 sm:pr-4 print:hidden ${open ? "max-sm:hidden" : ""}`}
+        className={`fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] right-4 z-40 grid size-11 place-items-center rounded-full border-2 border-brand bg-white text-[#071345] shadow-md transition hover:border-[#F5A623] sm:bottom-[4.75rem] sm:right-6 print:hidden ${open ? "max-sm:hidden" : ""}`}
       >
         {open ? (
-          <CloseIcon className="size-5 sm:ml-2 sm:size-4" />
+          <CloseIcon className="size-5" />
         ) : (
           <BotMark />
         )}
-        <span className="hidden sm:inline" aria-hidden="true">{open ? t("Close", "बंद करें") : t("Ask us", "पूछिए")}</span>
       </button>
 
       {open && (
@@ -280,8 +279,8 @@ function Bubble({ role, children }: { role: "user" | "bot"; children: React.Reac
 /** The Shreesam S with a small "AI" tag: the help desk's avatar. */
 function BotMark() {
   return (
-    <span className="relative inline-grid size-8 shrink-0 place-items-center" aria-hidden="true">
-      <LogoMark className="size-7" />
+    <span className="relative inline-grid size-7 shrink-0 place-items-center" aria-hidden="true">
+      <LogoMark className="size-6" />
       <span className="absolute -right-1.5 -top-1 rounded-full border-2 border-white bg-[#F5A623] px-1 font-mono text-[8px] font-bold leading-[11px] text-[#071345]">
         AI
       </span>

@@ -65,6 +65,15 @@ export function Footer() {
                 >
                   {t("Directions on Google", "Google पर रास्ता देखें")} <ArrowRightUpIcon className="size-3.5" />
                 </a>
+                <div className="mt-3 h-32 w-full max-w-sm overflow-hidden rounded-lg border border-line bg-bg-alt">
+                  <iframe
+                    title={t("Shreesam office on Google Maps", "Google Maps पर श्रीसम ऑफ़िस")}
+                    src={`https://www.google.com/maps?q=${encodeURIComponent(`Surya Heights, Chipyana, Greater Noida ${site.address.pin}`)}&output=embed`}
+                    className="h-full w-full"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
                 <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-faint">{t("Operating across", "कहां-कहां काम करते हैं")}</p>
                 <p className="mt-1.5 text-sm font-medium text-ink">
                   {t("Greater Noida · Noida · Delhi · Gurugram · Ranchi", "ग्रेटर नोएडा · नोएडा · दिल्ली · गुरुग्राम · रांची")}

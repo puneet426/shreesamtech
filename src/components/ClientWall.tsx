@@ -144,6 +144,11 @@ function PosterTile({ p, q, lang }: { p: Project; q?: Testimonial; lang: Lang })
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/75">
                   <span className="size-1.5 rounded-full bg-[#25D366]" aria-hidden="true" />
                   {t(`Sent on ${q.via}`, `${q.via} पर भेजा गया`)}
+                  {q.sample && (
+                    <span className="ml-1 rounded bg-[#F5A623] px-1.5 py-px text-[10px] font-bold uppercase text-[#071345]">
+                      Sample
+                    </span>
+                  )}
                 </span>
               )}
               <span className="font-serif text-5xl leading-[0.6] text-[#F5A623]" aria-hidden="true">
